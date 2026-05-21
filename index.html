@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RecycleAI - Modern AI-powered Construction and Demolition Waste Management Dashboard and Predictions engine for contractors, engineers, and recycling plants.">
+  <title>RecycleAI - AI-Based C&D Waste Management Platform</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- ApexCharts for Interactive Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+
+  <!-- ================= SCREEN 1: LANDING PAGE ================= -->
+  <div id="landing-page" class="page-view active">
+    <nav class="landing-nav" role="navigation" aria-label="Main Navigation">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        Recycle<span>AI</span>
+      </div>
+      <div class="landing-nav-links">
+        <a href="#features">Features</a>
+        <a href="#stats">Impact</a>
+        <a href="#about">Technology</a>
+      </div>
+      <div class="landing-nav-actions">
+        <button id="nav-login-btn" class="btn btn-secondary" onclick="goToAuth()">Log In</button>
+        <button id="nav-getstarted-btn" class="btn btn-primary" onclick="goToAuth()">Get Started</button>
+      </div>
+    </nav>
+
+    <header class="hero-section">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span></span> Predictive Demolition Management
+        </div>
+        <h1 class="hero-title">AI-Based Construction &<br><span>Demolition Waste Management</span></h1>
+        <h2 class="hero-subtitle">Predict &bull; Recycle &bull; Sustain</h2>
+        <p class="hero-desc">
+          Upload project parameters to forecast waste generation, recyclable recovery percentages, carbon offsets, and tipping-fee savings with 94%+ machine learning confidence.
+        </p>
+        <div class="hero-actions">
+          <button id="hero-cta-getstarted" class="btn btn-primary" onclick="goToAuth()">Get Started Free</button>
+          <button id="hero-cta-demo" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="margin-right:5px;">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Watch Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Illustration - Smart City Skyline -->
+      <div class="hero-illustration-container">
+        <svg class="hero-illustration" viewBox="0 0 960 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background Grid & Sky -->
+          <rect width="960" height="480" fill="var(--bg-tertiary)"></rect>
+          <g stroke="var(--border-color)" stroke-width="1" opacity="0.6">
+            <line x1="0" y1="80" x2="960" y2="80"></line>
+            <line x1="0" y1="160" x2="960" y2="160"></line>
+            <line x1="0" y1="240" x2="960" y2="240"></line>
+            <line x1="0" y1="320" x2="960" y2="320"></line>
+            <line x1="0" y1="400" x2="960" y2="400"></line>
+            <line x1="160" y1="0" x2="160" y2="480"></line>
+            <line x1="320" y1="0" x2="320" y2="480"></line>
+            <line x1="480" y1="0" x2="480" y2="480"></line>
+            <line x1="640" y1="0" x2="640" y2="480"></line>
+            <line x1="800" y1="0" x2="800" y2="480"></line>
+          </g>
+
+          <!-- Skyline Silhouette with Glowing Gradients -->
+          <defs>
+            <linearGradient id="buildingGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--secondary)" stop-opacity="0.3"></stop>
+              <stop offset="100%" stop-color="var(--bg-tertiary)" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="buildingGrad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.3"></stop>
+              <stop offset="100%" stop-color="var(--bg-tertiary)" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="80" y="200" width="120" height="280" fill="url(#buildingGrad1)" rx="8"></rect>
+          <rect x="230" y="140" width="140" height="340" fill="url(#buildingGrad2)" rx="8"></rect>
+          <rect x="410" y="240" width="100" height="240" fill="url(#buildingGrad1)" rx="8"></rect>
+          <rect x="540" y="100" width="160" height="380" fill="url(#buildingGrad2)" rx="8"></rect>
+          <rect x="730" y="180" width="130" height="300" fill="url(#buildingGrad1)" rx="8"></rect>
+
+          <!-- Vector Building Detail Lines -->
+          <g stroke="var(--border-color)" stroke-dasharray="3 3">
+            <line x1="140" y1="200" x2="140" y2="480"></line>
+            <line x1="300" y1="140" x2="300" y2="480"></line>
+            <line x1="620" y1="100" x2="620" y2="480"></line>
+            <line x1="795" y1="180" x2="795" y2="480"></line>
+          </g>
+
+          <!-- Floating Dashboard Widget Graphic inside SVG -->
+          <g transform="translate(180, 180)">
+            <rect width="280" height="140" rx="14" fill="var(--bg-secondary)" stroke="var(--primary)" stroke-width="2" filter="drop-shadow(0px 8px 16px rgba(0,0,0,0.15))"></rect>
+            <!-- Tiny Line Graph inside Hero Widget -->
+            <path d="M 20 110 L 80 80 L 140 95 L 200 45 L 260 60" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M 20 110 L 80 80 L 140 95 L 200 45 L 260 60 L 260 120 L 20 120 Z" fill="url(#buildingGrad2)" opacity="0.5"></path>
+            <circle cx="200" cy="45" r="6" fill="var(--accent)"></circle>
+            <text x="25" y="30" fill="var(--text-primary)" font-family="sans-serif" font-weight="bold" font-size="14">AI Optimization Engine</text>
+            <text x="25" y="48" fill="var(--primary)" font-family="sans-serif" font-size="11" font-weight="bold">+82.4% Diversion Rate</text>
+          </g>
+
+          <g transform="translate(560, 240)">
+            <rect width="220" height="110" rx="14" fill="var(--bg-secondary)" stroke="var(--secondary)" stroke-width="1.5" filter="drop-shadow(0px 8px 16px rgba(0,0,0,0.1))"></rect>
+            <circle cx="50" cy="55" r="25" fill="var(--secondary-light)"></circle>
+            <!-- Leaf SVG inside hero graphic -->
+            <path d="M 45 45 C 45 45 55 45 55 55 M 55 55 L 45 65" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"></path>
+            <text x="90" y="45" fill="var(--text-primary)" font-family="sans-serif" font-weight="bold" font-size="13">CO₂ Offsets</text>
+            <text x="90" y="65" fill="var(--text-secondary)" font-family="sans-serif" font-size="16" font-weight="bold">1,450 Tons</text>
+            <text x="90" y="80" fill="var(--text-tertiary)" font-family="sans-serif" font-size="10">Saved since rollout</text>
+          </g>
+          
+          <!-- Connecting Nodes (Tech / AI feel) -->
+          <g stroke="var(--primary)" stroke-width="1.5">
+            <line x1="320" y1="180" x2="480" y2="120"></line>
+            <line x1="480" y1="120" x2="560" y2="240"></line>
+          </g>
+          <circle cx="320" cy="180" r="5" fill="var(--primary)"></circle>
+          <circle cx="480" cy="120" r="5" fill="var(--secondary)"></circle>
+          <circle cx="560" cy="240" r="5" fill="var(--accent)"></circle>
+        </svg>
+      </div>
+    </header>
+
+    <!-- statistics Section -->
+    <section id="stats" class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">1,240+</div>
+          <div class="stat-label">Projects Predicted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4.2M</div>
+          <div class="stat-label">Tons Waste Logged</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">84.5%</div>
+          <div class="stat-label">Recyclables Recovered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">18.4k</div>
+          <div class="stat-label">Tons CO₂ Saved</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Cards Section -->
+    <section id="features" class="features-section">
+      <div class="section-header">
+        <span class="section-tag">Core Features</span>
+        <h2 class="section-title">Engineered for Waste Circularity</h2>
+        <p>Advanced predictive algorithms helping site developers, engineers, and recycling plants automate logistics and report green building metrics.</p>
+      </div>
+      <div class="features-grid">
+        <!-- Card 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">♻</div>
+          <h3 class="feature-card-title">Waste Prediction</h3>
+          <p>Estimate spatial composition volumes of structural concrete, steel, brick, timber, and glass prior to site knockdown.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">📈</div>
+          <h3 class="feature-card-title">AI Analytics</h3>
+          <p>Compare project types, ages, and mechanics side-by-side to understand waste intensity patterns across city districts.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">🌱</div>
+          <h3 class="feature-card-title">CO₂ Reduction</h3>
+          <p>Track carbon offsets dynamically and secure green credits (LEED/BREEAM) for diverting sorting waste away from landfills.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">💰</div>
+          <h3 class="feature-card-title">Cost Optimization</h3>
+          <p>Formulate optimal waste transport routes and minimize tipping expenses by routing directly to processing stations.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ================= SCREEN 2: AUTHENTICATION ================= -->
+  <div id="auth-page" class="page-view">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="logo" onclick="goToLanding()" style="cursor: pointer;">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Recycle<span>AI</span>
+        </div>
+        <h2 id="auth-title">Welcome Back</h2>
+        <p id="auth-subtitle" class="auth-subtitle">Access predictions and report controls</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <!-- Register Fields -->
+        <div id="auth-register-fields" style="display: none;">
+          <div class="auth-form-group">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" class="form-input" placeholder="Sarah Connor">
+          </div>
+          <div class="auth-form-group">
+            <label for="auth-org">Organization</label>
+            <input type="text" id="auth-org" class="form-input" placeholder="SkyBuild Construction">
+          </div>
+          
+          <div class="auth-form-group">
+            <label>Select Your Platform Role</label>
+            <div class="role-cards-grid">
+              <div class="role-card selected" data-role="Contractor">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Contractor</span>
+              </div>
+              <div class="role-card" data-role="Site Engineer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+                <span>Engineer</span>
+              </div>
+              <div class="role-card" data-role="Municipality">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Municipality</span>
+              </div>
+              <div class="role-card" data-role="Admin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Admin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Login Fields -->
+        <div id="auth-login-fields">
+          <div class="auth-form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" class="form-input" required placeholder="s.connor@skybuild.io">
+          </div>
+          <div class="auth-form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" class="form-input" required placeholder="••••••••">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn">
+          <span id="auth-submit-text">Sign In</span> &rarr;
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Protected by enterprise encryption standard. <a href="#policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= DASHBOARD MAIN LAYOUT & NAVIGATION ================= -->
+  <div id="app-layout" class="page-view app-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <nav class="sidebar" role="navigation" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <div class="logo" onclick="goToLanding()" style="cursor: pointer;">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Recycle<span>AI</span>
+        </div>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active" data-view="dashboard">
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9"></rect>
+              <rect x="14" y="3" width="7" height="5"></rect>
+              <rect x="14" y="12" width="7" height="9"></rect>
+              <rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item" data-view="new-project">
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            New Project
+          </a>
+        </li>
+        <li class="sidebar-item" data-view="predictions">
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            Predictions
+          </a>
+        </li>
+        <li class="sidebar-item" data-view="analytics">
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            Analytics
+          </a>
+        </li>
+        <li class="sidebar-item" data-view="reports">
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Reports
+          </a>
+        </li>
+        <li class="sidebar-item" data-view="settings">
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Settings
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar" id="sidebar-user-avatar">
+          <span id="header-avatar-initials">SC</span>
+        </div>
+        <div class="user-info">
+          <span class="user-name" id="sidebar-user-name">Sarah Connor</span>
+          <span class="user-role" id="sidebar-user-role">Site Engineer</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN WINDOW -->
+    <div class="main-content">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="top-nav" role="banner">
+        <div class="nav-search-container">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" class="nav-search-input" placeholder="Search projects, parameters, cities..." aria-label="Search">
+        </div>
+        <div class="nav-actions">
+          <!-- Light/Dark Mode Switcher -->
+          <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode" onclick="toggleTheme()">🌙</button>
+          
+          <button class="btn btn-primary" onclick="goToNewProject()" style="padding: 8px 16px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            New Project
+          </button>
+          
+          <!-- Profile Menu -->
+          <div class="profile-dropdown-container">
+            <button id="profile-dropdown-trigger" class="btn-icon" aria-label="User profile settings">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <div id="profile-dropdown-menu" class="dropdown-menu">
+              <div class="dropdown-item" onclick="navigateSubView('settings')">Settings Panel</div>
+              <div class="dropdown-item" onclick="navigateSubView('reports')">View Project PDFs</div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item text-danger" onclick="logoutUser()">Logout</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+
+      <!-- ================= SCREEN 3: DASHBOARD VIEW ================= -->
+      <main id="dashboard-view" class="page-content active" role="main">
+        <div class="page-title-section">
+          <div>
+            <h1 class="page-title">Waste Management Dashboard</h1>
+            <p class="page-subtitle">Real-time optimization aggregate and AI projections</p>
+          </div>
+          <button class="btn btn-secondary" onclick="showToast('Exporting Data', 'Preparing all active dashboard logs...', 'info')">Export CSV</button>
+        </div>
+
+        <!-- Metric Widget Cards -->
+        <section class="metrics-grid" aria-label="Key Performance Indicators">
+          <!-- Card 1 -->
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">Total Waste Generated</span>
+              <div class="metric-icon-wrapper">🏗</div>
+            </div>
+            <div class="metric-value" id="dash-stat-waste">16.2k tons</div>
+            <div class="metric-trend down">
+              &darr; 4.2% <span class="metric-trend-label">vs last month</span>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">Recyclable Material</span>
+              <div class="metric-icon-wrapper">♻</div>
+            </div>
+            <div class="metric-value" id="dash-stat-recyclable">82%</div>
+            <div class="metric-trend up">
+              &uarr; 2.5% <span class="metric-trend-label">vs last month</span>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">Cost Savings</span>
+              <div class="metric-icon-wrapper">💰</div>
+            </div>
+            <div class="metric-value" id="dash-stat-savings">$187k</div>
+            <div class="metric-trend up">
+              &uarr; 12.8% <span class="metric-trend-label">vs last month</span>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-title">CO₂ Reduction</span>
+              <div class="metric-icon-wrapper">🌱</div>
+            </div>
+            <div class="metric-value" id="dash-stat-co2">708 t</div>
+            <div class="metric-trend up">
+              &uarr; 8.1% <span class="metric-trend-label">vs last month</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Grid 1 -->
+        <section class="charts-grid-primary">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h2 class="chart-card-title">Waste Generation Trends</h2>
+              <span class="badge badge-info">Concrete vs Steel</span>
+            </div>
+            <div id="chart-waste-trends" class="chart-container"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h2 class="chart-card-title">Landfill vs. Recyclable</h2>
+            </div>
+            <div id="chart-recyclable-ratio" class="chart-container"></div>
+          </div>
+        </section>
+
+        <!-- Recent Projects Table -->
+        <section class="table-card">
+          <div class="table-header">
+            <h2 class="table-title">Recent Demolition Projects</h2>
+            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="goToNewProject()">+ Add Project</button>
+          </div>
+          <div class="project-table-wrapper">
+            <table class="project-table">
+              <thead>
+                <tr>
+                  <th>Project Name</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Prediction Score</th>
+                  <th>Date Created</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-projects-tbody">
+                <!-- Injected via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+
+      <!-- ================= SCREEN 4: NEW PROJECT INPUT WIZARD ================= -->
+      <main id="new-project-view" class="page-content" role="main">
+        <div class="page-title-section">
+          <div>
+            <h1 class="page-title">Configure Demolition Site</h1>
+            <p class="page-subtitle">Input physical metrics to activate predictive neural evaluation</p>
+          </div>
+        </div>
+
+        <div class="wizard-container">
+          
+          <!-- Wizard Indicators -->
+          <div class="wizard-steps-header">
+            <div class="wizard-step-indicator active">
+              <div class="step-num">1</div>
+              <span class="step-name">Project Info</span>
+            </div>
+            <div class="wizard-step-indicator">
+              <div class="step-num">2</div>
+              <span class="step-name">Building Specs</span>
+            </div>
+            <div class="wizard-step-indicator">
+              <div class="step-num">3</div>
+              <span class="step-name">Materials</span>
+            </div>
+            <div class="wizard-step-indicator">
+              <div class="step-num">4</div>
+              <span class="step-name">Demolition</span>
+            </div>
+          </div>
+
+          <!-- Wizard Inputs View -->
+          <div id="wizard-normal-view">
+            <div class="wizard-body">
+              
+              <!-- STEP 1: Project Information -->
+              <div class="wizard-step-content active">
+                <h2 style="font-size: 1.25rem;">Step 1: General Project Information</h2>
+                <p>Register the identifier name, physical municipality address, and standard design layout categorization.</p>
+                <div class="auth-form-group">
+                  <label for="wiz-project-name">Project Name</label>
+                  <input type="text" id="wiz-project-name" class="form-input" placeholder="e.g. downtown Seattle commercial demolition">
+                </div>
+                <div class="form-grid-2">
+                  <div class="auth-form-group">
+                    <label for="wiz-location">Project Location / City</label>
+                    <input type="text" id="wiz-location" class="form-input" placeholder="Seattle, WA">
+                  </div>
+                  <div class="auth-form-group">
+                    <label for="wiz-building-type">Building Archetype</label>
+                    <select id="wiz-building-type" class="form-select">
+                      <option value="">Choose class...</option>
+                      <option value="commercial">Commercial Office</option>
+                      <option value="residential">Multi-family Residential</option>
+                      <option value="industrial">Heavy Industrial/Factory</option>
+                      <option value="institutional">Institutional (School/Hospital)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 2: Building Specs -->
+              <div class="wizard-step-content">
+                <h2 style="font-size: 1.25rem;">Step 2: Building Spatial Metrics</h2>
+                <p>Enter details describing total vertical volume and historical age structures to configure composition densities.</p>
+                <div class="form-grid-2">
+                  <div class="auth-form-group">
+                    <label for="wiz-area">Total Built-Up Area (sq. meters)</label>
+                    <input type="number" id="wiz-area" class="form-input" placeholder="e.g. 2400">
+                  </div>
+                  <div class="auth-form-group">
+                    <label for="wiz-floors">Total Storey Count (Floors)</label>
+                    <input type="number" id="wiz-floors" class="form-input" placeholder="e.g. 4">
+                  </div>
+                </div>
+                <div class="auth-form-group">
+                  <label for="wiz-age">Building Construction Age (Years)</label>
+                  <input type="number" id="wiz-age" class="form-input" placeholder="e.g. 45">
+                </div>
+              </div>
+
+              <!-- STEP 3: Material selection cards -->
+              <div class="wizard-step-content">
+                <h2 style="font-size: 1.25rem;">Step 3: Core Materials Present</h2>
+                <p>Select all dominant structural materials identified on-site. AI maps density models based on your selections.</p>
+                <div class="material-grid">
+                  <div class="material-card-select" data-material="concrete">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <line x1="12" y1="2" x2="12" y2="22"></line>
+                    </svg>
+                    <span>Concrete</span>
+                  </div>
+                  <div class="material-card-select" data-material="steel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="4" y1="21" x2="4" y2="14"></line>
+                      <line x1="4" y1="10" x2="4" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12" y2="3"></line>
+                      <line x1="20" y1="21" x2="20" y2="16"></line>
+                      <line x1="20" y1="12" x2="20" y2="3"></line>
+                      <line x1="2" y1="14" x2="22" y2="14"></line>
+                      <line x1="2" y1="8" x2="22" y2="8"></line>
+                    </svg>
+                    <span>Steel / Rebar</span>
+                  </div>
+                  <div class="material-card-select" data-material="brick">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="3" y1="9" x2="21" y2="9"></line>
+                      <line x1="3" y1="15" x2="21" y2="15"></line>
+                      <line x1="9" y1="9" x2="9" y2="15"></line>
+                      <line x1="15" y1="15" x2="15" y2="21"></line>
+                    </svg>
+                    <span>Brick / Masonry</span>
+                  </div>
+                  <div class="material-card-select" data-material="wood">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Wood / Timber</span>
+                  </div>
+                  <div class="material-card-select" data-material="glass">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 2 22 22 22 12 2"></polygon>
+                    </svg>
+                    <span>Glass Panels</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 4: Demolition Details -->
+              <div class="wizard-step-content">
+                <h2 style="font-size: 1.25rem;">Step 4: Operational Separation Demolition</h2>
+                <p>Choose the method of demolition. Mechanical sorting limits manual separation efficiencies but works faster.</p>
+                <div class="demo-type-grid">
+                  <div class="demo-type-card selected" data-type="mechanical">
+                    <div class="icon-circle">⚙</div>
+                    <div class="demo-type-details">
+                      <h4>Mechanical Knockdown</h4>
+                      <p>Fast excavation and crusher sorting. Higher throughput, slightly lower recyclable yield.</p>
+                    </div>
+                  </div>
+                  <div class="demo-type-card" data-type="manual">
+                    <div class="icon-circle">👷</div>
+                    <div class="demo-type-details">
+                      <h4>Manual Selective Deconstruction</h4>
+                      <p>Slow dismantling, itemizing steel, glass, and wood before collapse. High recovery yield.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="auth-form-group">
+                  <label for="wiz-notes">Additional Site Notes</label>
+                  <textarea id="wiz-notes" class="form-input" style="height: 100px; resize: none;" placeholder="Provide any details on historical soil contamination, pre-dismantled assets, or specialized local sorting facilities."></textarea>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="wizard-footer">
+              <button id="wiz-prev-btn" class="btn btn-secondary" onclick="wizPrevStep()" style="visibility: hidden;">&larr; Back</button>
+              <button id="wiz-next-btn" class="btn btn-secondary" onclick="wizNextStep()">Next Step &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Wizard Loading Animation Screen (Hidden by default) -->
+          <div id="wizard-loading-view" style="display: none; padding: 60px 40px; text-align: center;">
+            <div style="width: 80px; height: 80px; border-radius: var(--radius-full); border: 4px solid var(--primary-light); border-top-color: var(--primary); margin: 0 auto 30px auto; animation: loadingSkeleton 1s infinite linear;"></div>
+            <h3 style="font-size: 1.4rem; margin-bottom: 10px;">Predicting waste volumes...</h3>
+            <p id="wizard-loading-subtext" style="color: var(--text-secondary); max-width: 500px; margin: 0 auto; font-size: 0.9rem;">
+              Mapping spatial metrics to neural network aggregate databases.
+            </p>
+          </div>
+
+        </div>
+      </main>
+
+
+      <!-- ================= SCREEN 5: PREDICTION RESULTS ================= -->
+      <main id="predictions-view" class="page-content" role="main">
+        <div class="page-title-section">
+          <div>
+            <h1 class="page-title" id="pred-proj-name">Downtown Commercial Center</h1>
+            <p class="page-subtitle" id="pred-proj-location">Seattle, WA &bull; Generated Demolition Predication Results</p>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-secondary" onclick="navigateSubView('new-project')">New Test</button>
+            <button class="btn btn-primary" onclick="navigateSubView('reports')">Compile PDF</button>
+          </div>
+        </div>
+
+        <div class="predictions-view-grid">
+          <div>
+            <!-- AI cards layout -->
+            <div class="results-metrics-grid">
+              <div class="result-metric-card">
+                <div class="result-metric-icon">🏗</div>
+                <div class="result-metric-info">
+                  <h4>Predicted Waste</h4>
+                  <div class="result-metric-value" id="pred-waste-value">2,450 tons</div>
+                </div>
+              </div>
+              <div class="result-metric-card">
+                <div class="result-metric-icon">♻</div>
+                <div class="result-metric-info">
+                  <h4>Recyclable Recovery</h4>
+                  <div class="result-metric-value" id="pred-recyclable-value">85%</div>
+                </div>
+              </div>
+              <div class="result-metric-card">
+                <div class="result-metric-icon">💰</div>
+                <div class="result-metric-info">
+                  <h4>Est. Cost Savings</h4>
+                  <div class="result-metric-value" id="pred-savings-value">$45,300</div>
+                </div>
+              </div>
+              <div class="result-metric-card">
+                <div class="result-metric-icon">🌱</div>
+                <div class="result-metric-info">
+                  <h4>Carbon Reduction</h4>
+                  <div class="result-metric-value" id="pred-co2-value">120 tons</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Material breakdown details -->
+            <div class="table-card" style="margin-bottom:0px;">
+              <h3 style="font-size:1.05rem; margin-bottom:20px;">Estimated Composition Breakdown</h3>
+              <div id="pred-materials-breakdown" style="display:flex; flex-direction:column; gap:12px;">
+                <!-- Filled via app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Circular Confidence & Sustainability score -->
+          <div style="display:flex; flex-direction:column; gap:30px;">
+            <div class="score-meter-card">
+              <h3 style="font-size:1.05rem;">Model Confidence Score</h3>
+              <div class="circular-progress-container">
+                <svg class="circular-svg">
+                  <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                  <circle class="circle-val" id="pred-confidence-circle" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="circular-progress-text">
+                  <span class="progress-number">94%</span>
+                  <span class="progress-label">Score</span>
+                </div>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">High spatial fidelity verified by historic building archetype comparisons.</p>
+            </div>
+
+            <!-- Sustainability Index Score -->
+            <div class="score-meter-card">
+              <h3 style="font-size:1.05rem;">Sustainability Index</h3>
+              <div class="circular-progress-container">
+                <svg class="circular-svg">
+                  <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                  <circle class="circle-val secondary-color" id="pred-recycle-circle" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="circular-progress-text">
+                  <span class="progress-number">85%</span>
+                  <span class="progress-label">Diversion</span>
+                </div>
+              </div>
+              <div id="sustainability-rating-badge" class="badge badge-success">
+                <span id="sustainability-rating-label">Platinum Rank</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+
+      <!-- ================= SCREEN 6: ANALYTICS DASHBOARD ================= -->
+      <main id="analytics-view" class="page-content" role="main">
+        <div class="page-title-section">
+          <div>
+            <h1 class="page-title">Advanced Waste Analytics</h1>
+            <p class="page-subtitle">Cross-comparison project metrics and sorting performance rates</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filters-left">
+            <div class="filter-select-wrapper">
+              <select class="form-select" style="padding: 8px 12px; font-size: 0.85rem;" aria-label="Filter by date range">
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="365">This Year</option>
+              </select>
+            </div>
+            <div class="filter-select-wrapper">
+              <select class="form-select" style="padding: 8px 12px; font-size: 0.85rem;" aria-label="Filter by location">
+                <option value="all">All Locations</option>
+                <option value="sea">Seattle</option>
+                <option value="por">Portland</option>
+                <option value="tac">Tacoma</option>
+              </select>
+            </div>
+            <div class="filter-select-wrapper">
+              <select class="form-select" style="padding: 8px 12px; font-size: 0.85rem;" aria-label="Filter by project type">
+                <option value="all">All Archetypes</option>
+                <option value="commercial">Commercial</option>
+                <option value="residential">Residential</option>
+                <option value="industrial">Industrial</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="showToast('Applying filters', 'Charts updated dynamically.', 'info')" style="padding: 8px 16px;">Apply Filters</button>
+        </div>
+
+        <!-- Analytics Charts -->
+        <div class="charts-grid-secondary" style="margin-bottom: 25px;">
+          <div class="chart-card">
+            <h3 class="chart-card-title">Accumulated Material Breakdown</h3>
+            <div id="chart-material-breakdown" class="chart-container"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-card-title">Accrued Cost Savings</h3>
+            <div id="chart-cost-savings-trend" class="chart-container"></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="chart-card-title">City-Wise Material Distribution</h3>
+          <div id="chart-city-heatmap" class="chart-container"></div>
+        </div>
+      </main>
+
+
+      <!-- ================= SCREEN 7: REPORTS SECTION ================= -->
+      <main id="reports-view" class="page-content" role="main">
+        <div class="page-title-section">
+          <div>
+            <h1 class="page-title">Compliance Reports</h1>
+            <p class="page-subtitle">Export LEED-certified carbon offset logs and demolition summaries</p>
+          </div>
+        </div>
+
+        <div class="reports-layout">
+          <!-- Main Document Preview -->
+          <div class="report-preview-card">
+            <div class="report-doc-header">
+              <div>
+                <h2 id="report-doc-title" style="font-size:1.3rem; margin-bottom:5px;">RecycleAI Prediction Analysis</h2>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">Generated compliance audit log</p>
+              </div>
+              <div class="logo">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--primary);">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                Recycle<span>AI</span>
+              </div>
+            </div>
+
+            <!-- Meta details -->
+            <div class="report-meta-grid">
+              <div class="report-meta-item">
+                <h5>Project Label</h5>
+                <p id="report-meta-name">Downtown Commercial Center</p>
+              </div>
+              <div class="report-meta-item">
+                <h5>Location</h5>
+                <p id="report-meta-loc">Seattle, WA</p>
+              </div>
+              <div class="report-meta-item">
+                <h5>Calculated Date</h5>
+                <p id="report-meta-date">2026-05-21</p>
+              </div>
+            </div>
+
+            <!-- Report stats -->
+            <div class="results-metrics-grid" style="margin-bottom: 0px;">
+              <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-md);">
+                <span style="font-size:0.75rem; color:var(--text-tertiary); font-weight:600; text-transform:uppercase;">Predicted Waste</span>
+                <h4 style="font-size:1.3rem; margin-top:5px;" id="report-waste-calc">2,450 tons</h4>
+              </div>
+              <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-md);">
+                <span style="font-size:0.75rem; color:var(--text-tertiary); font-weight:600; text-transform:uppercase;">Recyclable recovery</span>
+                <h4 style="font-size:1.3rem; margin-top:5px;" id="report-recycle-pct">85%</h4>
+              </div>
+              <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-md);">
+                <span style="font-size:0.75rem; color:var(--text-tertiary); font-weight:600; text-transform:uppercase;">Cost savings</span>
+                <h4 style="font-size:1.3rem; margin-top:5px;" id="report-savings-calc">$45,300</h4>
+              </div>
+              <div style="border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-md);">
+                <span style="font-size:0.75rem; color:var(--text-tertiary); font-weight:600; text-transform:uppercase;">CO₂ Reduction</span>
+                <h4 style="font-size:1.3rem; margin-top:5px;" id="report-co2-calc">120 tons</h4>
+              </div>
+            </div>
+
+            <!-- AI Summary Card -->
+            <div class="ai-summary-card">
+              <p class="ai-summary-text" id="report-ai-summary-text">
+                Loading deep insights based on demolition parameters. Run a project prediction wizard to compile the summary statistics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Document Controls sidebar panel -->
+          <div style="display:flex; flex-direction:column; gap:25px;">
+            <div class="chart-card">
+              <h3 style="font-size:1rem;">Report Actions</h3>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">Compile and deliver verified audit details to municipal inspectors or carbon credit markets.</p>
+              
+              <button class="btn btn-primary" style="justify-content:flex-start;" onclick="exportReport('PDF')">
+                <span>📄</span> Export LEED PDF
+              </button>
+              
+              <button class="btn btn-secondary" style="justify-content:flex-start;" onclick="exportReport('CSV')">
+                <span>📊</span> Export Raw CSV
+              </button>
+              
+              <button class="btn btn-secondary" style="justify-content:flex-start;" onclick="shareReport()">
+                <span>🔗</span> Copy Share Link
+              </button>
+            </div>
+
+            <div class="chart-card" style="background-color: var(--primary-light); border-color: var(--primary);">
+              <h3 style="font-size:1rem; color: var(--primary);">LEED V4 Carbon Credits</h3>
+              <p style="font-size:0.85rem; color: var(--primary);">Diverting this demolition volume away from municipal landfill centers qualifies your firm for green credits.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ================= SETTINGS VIEW ================= -->
+      <main id="settings-view" class="page-content" role="main">
+        <div class="page-title-section">
+          <div>
+            <h1 class="page-title">Account Settings</h1>
+            <p class="page-subtitle">Configure organization structures and API prediction keys</p>
+          </div>
+        </div>
+
+        <div class="wizard-container" style="max-width:100%;">
+          <div class="wizard-body">
+            <h2 style="font-size:1.2rem; margin-bottom:20px;">User Profile Configurations</h2>
+            <div class="form-grid-2">
+              <div class="auth-form-group">
+                <label for="settings-name">Full Name</label>
+                <input type="text" id="settings-name" class="form-input" value="Sarah Connor">
+              </div>
+              <div class="auth-form-group">
+                <label for="settings-org">Organization Name</label>
+                <input type="text" id="settings-org" class="form-input" value="SkyBuild Construction">
+              </div>
+            </div>
+            
+            <div class="form-grid-2" style="margin-top:20px;">
+              <div class="auth-form-group">
+                <label for="settings-email">Email Address</label>
+                <input type="email" id="settings-email" class="form-input" value="s.connor@skybuild.io">
+              </div>
+              <div class="auth-form-group">
+                <label for="settings-role">User Role Option</label>
+                <select id="settings-role" class="form-select">
+                  <option value="Contractor">Contractor</option>
+                  <option value="Site Engineer" selected>Site Engineer</option>
+                  <option value="Municipality">Municipality/Admin</option>
+                  <option value="Recycling Plant Manager">Recycling Plant Manager</option>
+                </select>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary" style="margin-top:30px;" onclick="
+              const name = document.getElementById('settings-name').value;
+              const org = document.getElementById('settings-org').value;
+              const role = document.getElementById('settings-role').value;
+              const email = document.getElementById('settings-email').value;
+              
+              if (name && org) {
+                window.state = window.state || {};
+                window.state.user = { name, organization: org, role, email };
+                document.getElementById('sidebar-user-name').innerText = name;
+                document.getElementById('sidebar-user-role').innerText = role + ' @ ' + org;
+                document.getElementById('header-avatar-initials').innerText = name.split(' ').map(n => n[0]).join('');
+                showToast('Settings Saved', 'User profile configurations updated in state.', 'success');
+              } else {
+                showToast('Validation Error', 'Please supply valid profile arguments.', 'error');
+              }
+            ">
+              Save Profile Configurations
+            </button>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
